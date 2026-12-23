@@ -11,7 +11,7 @@
 <header class="site"><a href="./">Pinggan</a></header>
 
 <h1>Privacy policy</h1>
-<p class="small">Last updated: 23 December 2026. Applies to the Pinggan Android app (package <code>my.pinggan.app</code>).</p>
+<p class="small">Last updated: 24 December 2026. Applies to the Pinggan Android app (package <code>my.pinggan.app</code>).</p>
 
 <p>Pinggan is made by one independent developer. This page explains, in plain language, what the app does with your information. The short version: <strong>your data is kept on your phone</strong>, and only leaves it when you scan a photo, export or back up, or when Android itself backs up your phone. There are no Pinggan accounts, no ads, no analytics or tracking, and your data is never sold or shared for advertising.</p>
 
@@ -25,6 +25,7 @@
   <li>Your workout splits, sessions and sets.</li>
   <li>Your reminder settings and app settings.</li>
   <li>Photos you take with "Snap a meal" (see section 3).</li>
+  <li>Your own Gemini key, if you add one (see section 3). It is kept separately from the database, encrypted with a key held by Android.</li>
 </ul>
 <p>The developer cannot see any of this. It only leaves your phone in the ways described below.</p>
 
@@ -38,6 +39,7 @@
   <li><strong>Snap a meal:</strong> you take a photo of a meal, and Gemini estimates the dish and its nutrition.</li>
 </ul>
 <p>When you use them, the photo (resized and compressed) and the instructions for Gemini are sent over an encrypted connection to a small relay service run by the developer on Cloudflare Workers, which passes them to the Google Gemini API and returns the answer. The relay adds the developer's API key and does not save or log what you send.</p>
+<p><strong>If you add your own Gemini key</strong> (Settings, Gemini Key), scans skip the relay: the same things go straight from your phone to the Google Gemini API with your key, under your own agreement with Google. The key is sent only to Google. It is never sent to the developer, and it is not part of exports, Google Drive backups or Android's own backup. If you tap Get Free Key, Google's page opens in your browser, and when you come back Pinggan looks at your clipboard to see if you copied a key. It ignores anything else there.</p>
 <p>What is sent:</p>
 <ul>
   <li><strong>Add from label:</strong> the photo.</li>
@@ -45,9 +47,9 @@
   <li><strong>Details inside the photo file:</strong> your camera may save details such as the date, the phone model and, if location tags are turned on in your camera app, where the photo was taken. Pinggan does not remove these, so they can be sent with the photo. To keep the place out, turn off location tags in your camera app.</li>
 </ul>
 <p>Your name, email, profile, weight, workouts and the rest of your food log are not sent.</p>
-<p>Pinggan uses Gemini's free tier. Under Google's <a href="https://ai.google.dev/gemini-api/terms">Gemini API terms</a>, Google may use what is sent to the free tier, and the answers, to provide and improve its products, and trained human reviewers may read it after Google has separated it from the developer's account and API key. <strong>Please only photograph the food or the label, and keep faces, documents and anything private out of the picture, the note and your dish names.</strong> Google's handling of this data is covered by the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+<p>Pinggan uses Gemini's free tier. Under Google's <a href="https://ai.google.dev/gemini-api/terms">Gemini API terms</a>, Google may use what is sent to the free tier, and the answers, to provide and improve its products, and trained human reviewers may read it after Google has separated it from the account and API key it was sent with. <strong>Please only photograph the food or the label, and keep faces, documents and anything private out of the picture, the note and your dish names.</strong> Google's handling of this data is covered by the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
 <p>Pinggan does not keep label photos after the scan. A temporary copy of a scanned photo can stay in the app's cache on your phone until Android clears it, or until you tap Clear cache in Android's settings for Pinggan. Meal photos are kept on your phone with the meal so you can look back at them. Under Settings, "Auto-delete meal photos" can remove them after a number of days; it is set to Never unless you change it.</p>
-<p>To keep within the free limits, the app counts how many scans you do each day. That count is stored only on your phone.</p>
+<p>To keep within the free limits, the app counts how many scans you do each day without your own key. That count is stored only on your phone.</p>
 
 <h2>4. Google Drive backup (optional)</h2>
 <p>If you turn on Google Drive backup, Pinggan asks you to sign in with Google and to allow one permission: <code>https://www.googleapis.com/auth/drive.appdata</code>, which lets Pinggan see, create and delete <strong>only its own files</strong> in a hidden app folder in your Drive. Pinggan cannot see, open or change any of your other Drive files.</p>
@@ -60,7 +62,7 @@
 <p>Pinggan's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. Google user data is used only to back up and restore your own Pinggan data. It is not used for advertising, not sold, not transferred to anyone else, and not used to train AI models.</p>
 
 <h2>5. Android's own backup</h2>
-<p>This is separate from Pinggan's Google Drive backup. If backup is turned on in your phone's settings, Android may also copy Pinggan's data, including meal photos, to your Google account, and may copy it to a new phone when you move to one. Google runs this, and the developer cannot see it. You can turn it off, or delete the copy, in your phone's backup settings.</p>
+<p>This is separate from Pinggan's Google Drive backup. If backup is turned on in your phone's settings, Android may also copy Pinggan's data, including meal photos but not your Gemini key, to your Google account, and may copy it to a new phone when you move to one. Google runs this, and the developer cannot see it. You can turn it off, or delete the copy, in your phone's backup settings.</p>
 
 <h2>6. Price data</h2>
 <p>Pinggan downloads shop prices once in a while from files published at <code>cabbage0831.github.io</code> (GitHub Pages). These are public files built from DOSM PriceCatcher data on OpenDOSM. Pinggan downloads the national file and the file for your state (and your favourite shop's state, if different). Nothing else you have entered is sent, but like any website, GitHub can see your phone's IP address and which files were asked for; see the <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</p>
@@ -74,7 +76,7 @@
 <h2>9. Who your data is shared with</h2>
 <table>
   <tr><th>Who</th><th>What</th><th>When</th></tr>
-  <tr><td>Google (Gemini API), via Cloudflare</td><td>The label or meal photo you choose to scan and the details inside the file; for meals, also your note and dish names</td><td>Only when you scan</td></tr>
+  <tr><td>Google (Gemini API), via Cloudflare, or directly if you add your own key</td><td>The label or meal photo you choose to scan and the details inside the file; for meals, also your note and dish names</td><td>Only when you scan</td></tr>
   <tr><td>Google (Drive)</td><td>Your backups and meal photos, in your own Drive</td><td>Only if you turn on Drive backup</td></tr>
   <tr><td>Google (Android backup)</td><td>A copy of Pinggan's data, in your own Google account</td><td>Only if backup is on in your phone's settings</td></tr>
   <tr><td>GitHub</td><td>A request for public price files, including your state's, and your IP address</td><td>When prices update</td></tr>
@@ -83,10 +85,11 @@
 
 <h2>10. How to delete your data</h2>
 <ul>
-  <li><strong>On your phone:</strong> Settings, Delete All Data removes your logs, settings, reminders and meal photos from the phone. Uninstalling Pinggan also removes everything on the phone.</li>
+  <li><strong>On your phone:</strong> Settings, Delete All Data removes your logs, settings, reminders, meal photos and Gemini key from the phone. Uninstalling Pinggan also removes everything on the phone.</li>
   <li><strong>In Android's backup:</strong> if your phone backs up apps, delete the copy in your phone's backup settings.</li>
   <li><strong>In Google Drive:</strong> deleting data on the phone does not delete your Drive backups. To delete them, open Google Drive on the web, go to Settings, Manage apps, find Pinggan, and choose Delete hidden app data. Then remove Pinggan's access at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
   <li><strong>What you scanned:</strong> the developer does not keep it, so there is nothing for the developer to delete. Google keeps data sent to Gemini under its own terms.</li>
+  <li><strong>Your own Gemini key:</strong> Remove Key in Settings takes it off the phone. To cancel the key itself, delete it in <a href="https://aistudio.google.com/apikey">Google AI Studio</a>.</li>
 </ul>
 
 <h2>11. Children</h2>
